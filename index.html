@@ -154,7 +154,7 @@
       .nav-cta { padding: 8px 14px; font-size: 0.85rem; }
     }
 
-    /* ===== HERO ===== */
+    /* ===== HERO + ENTRADA SUTIL ===== */
     .hero {
       padding: 56px 0 80px;
       position: relative;
@@ -165,6 +165,19 @@
       grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
       gap: 56px;
       align-items: center;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero-grid > div {
+      animation: heroIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-grid > .photo-box {
+      animation: heroIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
     }
 
     .eyebrow {
@@ -212,7 +225,7 @@
     }
 
     .hero .hl {
-      animation: markIn 1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s forwards;
+      animation: markIn 0.95s cubic-bezier(0.25, 0.8, 0.25, 1) 0.45s forwards;
     }
 
     @keyframes markIn {
@@ -448,7 +461,7 @@
       .listen-grid { grid-template-columns: 1fr; gap: 32px; }
     }
 
-    /* ===== MI VISIÓN ===== */
+    /* ===== MI VISIÓN (3 PÁRRAFOS JUSTIFICADOS) ===== */
     .about-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
@@ -508,10 +521,13 @@
     }
 
     .about-copy p {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       line-height: 1.78;
       color: var(--muted);
-      margin: 0 0 22px;
+      margin: 0 0 20px;
+      text-align: justify;
+      -webkit-hyphens: auto;
+      hyphens: auto;
     }
 
     .about-copy p:last-child { margin-bottom: 0; }
@@ -519,10 +535,10 @@
     .about-copy mark { font-weight: 600; }
 
     .about-copy.visible mark { background-size: 100% 48%; }
-    .about-copy.visible mark:nth-of-type(2) { transition-delay: 0.2s; }
-    .about-copy.visible mark:nth-of-type(3) { transition-delay: 0.35s; }
-    .about-copy.visible mark:nth-of-type(4) { transition-delay: 0.5s; }
-    .about-copy.visible mark:nth-of-type(5) { transition-delay: 0.65s; }
+    .about-copy.visible p:nth-child(2) mark { transition-delay: 0.25s; }
+    .about-copy.visible p:nth-child(3) mark:nth-of-type(1) { transition-delay: 0.45s; }
+    .about-copy.visible p:nth-child(3) mark:nth-of-type(2) { transition-delay: 0.65s; }
+    .about-copy.visible p:nth-child(3) mark:nth-of-type(3) { transition-delay: 0.85s; }
 
     @media (max-width: 860px) {
       .about-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -917,7 +933,7 @@
     }
     .reveal.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal, .hl, .steps::after, .spin-ico {
+      .hero-grid > div, .hero-grid > .photo-box, .reveal, .hl, .steps::after, .spin-ico {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
@@ -1062,10 +1078,13 @@
 
         <div class="about-copy reveal">
           <p>
-            Creo que en los servicios legales se está perdiendo <mark class="hl">la cercanía con el cliente</mark>. Soy Katherine, abogada, y trabajo para que eso no pase contigo. La tecnología debe servir para eficientar los procesos, pero <mark class="hl">no para deshumanizar</mark> a quien lo necesita: detrás de cada contrato o conflicto hay personas, equipos y un negocio que se está cuidando.
+            Creo que en los servicios legales se está perdiendo <mark class="hl">la cercanía con el cliente</mark>. Soy Katherine, abogada, y trabajo para que eso no pase contigo.
           </p>
           <p>
-            Por eso <mark class="hl">hablo claro</mark>, explico sin tecnicismos y trabajo <mark class="hl">del lado de mi cliente</mark>. Me importan las personas con las que trabajo, y mi trabajo es <mark class="hl">proteger</mark> sus intereses, resolver y que puedan decidir con tranquilidad.
+            La tecnología sirve para agilizar los procesos, pero <mark class="hl">no para deshumanizar</mark> la atención: cada negocio está hecho de equipos, historias y un proyecto que cuesta cuidar.
+          </p>
+          <p>
+            Por eso <mark class="hl">hablo claro</mark>, explico sin tecnicismos y me pongo <mark class="hl">de tu lado</mark>. Mi foco es <mark class="hl">proteger tus intereses</mark>, resolver a tiempo y ayudarte a decidir con tranquilidad.
           </p>
         </div>
       </div>
